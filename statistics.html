@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statistics /Olympic-statistics</title>
+     <link rel="stylesheet" href="about.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+</head>
+<body>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            color: #555;
+            font-size: 1.1rem;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+            border-bottom: 4px solid var(--primary);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-card h2 {
+            font-size: 2rem;
+            color: var(--primary);
+        }
+
+        /* Table Design */
+        .table-container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th {
+            background-color: #f8f9fa;
+            color: var(--dark);
+            text-align: left;
+            padding: 15px;
+            border-bottom: 2px solid #eee;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        tr:hover {
+            background-color: #fcfcfc;
+        }
+
+        .rank { font-weight: bold; width: 50px; }
+        .country { font-weight: 600; display: flex; align-items: center; gap: 10px; }
+        
+        .medal-count {
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .gold { color: #d4af37; background: #fff9e6; border-radius: 5px; }
+        .silver { color: #808080; background: #f2f2f2; border-radius: 5px; }
+        .bronze { color: #a0522d; background: #fff0e6; border-radius: 5px; }
+        .total { background: #eef6ff; color: var(--primary); border-radius: 5px; }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.8rem; }
+            .stat-card h2 { font-size: 1.5rem; }
+        }
+     /* ===================== FOOTER ===================== */
+.olympic-footer{
+  background: linear-gradient(180deg, #B8F1B0, #6AECE1);
+  color: #000000;
+  padding: 70px 90px 35px;
+  border-radius: 50px;
+  font-family: "Segoe UI", sans-serif;
+  margin-top: 80px;
+}
+
+/* Footer grid */
+.footer-wrapper{
+  display: grid;
+  grid-template-columns: 1.2fr repeat(4, 1fr);
+  gap: 60px;
+}
+
+/* Brand */
+.footer-brand h2{
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+/* Columns */
+.footer-col h3{
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.footer-col a{
+  display: block;
+  text-decoration: none;
+  color: #000000;
+  font-size: 14px;
+  margin-bottom: 12px;
+  transition: all 0.3s ease;
+}
+
+.footer-col a:hover{
+  color: #0d6efd;
+  transform: translateX(6px);
+}
+
+/* Bottom links */
+.footer-bottom{
+  border-top: 1px solid rgba(0,0,0,0.2);
+  margin-top: 45px;
+  padding-top: 25px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.footer-bottom a{
+  text-decoration: none;
+  font-size: 13px;
+  color: #333;
+  transition: 0.3s;
+}
+
+.footer-bottom a:hover{
+  color: #0d6efd;
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 992px){
+  .navbar{
+    padding: 12px 20px;
+  }
+
+  .footer-wrapper{
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 576px){
+  .footer-wrapper{
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .olympic-footer{
+    padding: 50px 25px;
+  }
+
+  .footer-bottom{
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+/* ===================== ANIMATION ===================== */
+@keyframes dropDown{
+  from{
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to{
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+</style>
+<!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+
+<!-- Navbar -->
+<div id="navbar"></div>
+
+
+
+<!-- Footer -->
+<div id="footer"></div>
+
+<!-- JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  fetch("navbar.html")
+    .then(res => res.text())
+    .then(data => document.getElementById("navbar").innerHTML = data);
+
+  fetch("footer.html")
+    .then(res => res.text())
+    .then(data => document.getElementById("footer").innerHTML = data);
+</script>
+      <nav class="navbar navbar-expand-lg navbar-light">
+  <div class="container-fluid">
+
+    <!-- Logo -->
+    <a class="navbar-brand header" href="index.html">
+      <img src="images/logo-2.jpg" alt="logo">
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+      data-bs-target="#navbarSupportedContent">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+
+        <li class="nav-item">
+          <a class="nav-link active" href="index.html">Home</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="aboutus.html">About Us</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="gallery.html">Gallery</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="athletes.html">Athletes</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="news.html">News</a>
+        </li>
+
+        <!-- Dropdown -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button"
+            data-bs-toggle="dropdown">
+            More
+          </a>
+
+          <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="contact.html">Contact</a></li>
+            <li><a class="dropdown-item" href="events.html">Events</a></li>
+            <li><a class="dropdown-item" href="statistics.html">Statistics</a></li>
+            <li><a class="dropdown-item" href="history.html">History</a></li>
+            <li><a class="dropdown-item" href="faqs.html">FAQs</a></li>
+          </ul>
+        </li>
+
+      </ul>
+    </div>
+  </div>
+</nav>
+    <div class="container">
+    <header>
+        <h1>Paris 2024 Olympics</h1>
+        <p>Final Medal Tally & Key Statistics</p>
+    </header>
+
+    <!-- Quick Stats -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <p>Athletes</p>
+            <h2>10,714</h2>
+        </div>
+        <div class="stat-card">
+            <p>Nations</p>
+            <h2>204</h2>
+        </div>
+        <div class="stat-card">
+            <p>Events</p>
+            <h2>329</h2>
+        </div>
+        <div class="stat-card">
+            <p>World Records</p>
+            <h2>32</h2>
+        </div>
+    </div>
+
+    <!-- Medal Table -->
+    <div class="table-container">
+        <h3 style="margin-bottom: 10px; color: var(--primary);">Top 5 Leaderboard</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Country</th>
+                    <th class="medal-count">Gold</th>
+                    <th class="medal-count">Silver</th>
+                    <th class="medal-count">Bronze</th>
+                    <th class="medal-count">Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="rank">1</td>
+                    <td class="country">🇺🇸 USA</td>
+                    <td class="medal-count gold">40</td>
+                    <td class="medal-count silver">44</td>
+                    <td class="medal-count bronze">42</td>
+                    <td class="medal-count total">126</td>
+                </tr>
+                <tr>
+                    <td class="rank">2</td>
+                    <td class="country">🇨🇳 China</td>
+                    <td class="medal-count gold">40</td>
+                    <td class="medal-count silver">27</td>
+                    <td class="medal-count bronze">24</td>
+                    <td class="medal-count total">91</td>
+                </tr>
+                <tr>
+                    <td class="rank">3</td>
+                    <td class="country">🇯🇵 Japan</td>
+                    <td class="medal-count gold">20</td>
+                    <td class="medal-count silver">12</td>
+                    <td class="medal-count bronze">13</td>
+                    <td class="medal-count total">45</td>
+                </tr>
+                <tr>
+                    <td class="rank">4</td>
+                    <td class="country">🇦🇺 Australia</td>
+                    <td class="medal-count gold">18</td>
+                    <td class="medal-count silver">19</td>
+                    <td class="medal-count bronze">16</td>
+                    <td class="medal-count total">53</td>
+                </tr>
+                <tr>
+                    <td class="rank">5</td>
+                    <td class="country">🇫🇷 France</td>
+                    <td class="medal-count gold">16</td>
+                    <td class="medal-count silver">26</td>
+                    <td class="medal-count bronze">22</td>
+                    <td class="medal-count total">64</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+<footer class="olympic-footer">
+  <div class="footer-wrapper">
+
+    <!-- Logo -->
+    <div class="footer-brand">
+      <h2>◯‍◯‍◯‍◯‍◯ OLYMPIC</h2>
+    </div>
+
+    <!-- Column 1 -->
+    <div class="footer-col">
+      <h3>Olympic Games</h3>
+      <a href="#">Milano Cortina 2026</a>
+      <a href="#">Results & Medals</a>
+      <a href="#">Replays & Highlights</a>
+      <a href="#">All Olympic Games</a>
+    </div>
+
+    <!-- Column 2 -->
+    <div class="footer-col">
+      <h3>Olympic Channel</h3>
+      <a href="#">TV Channel</a>
+      <a href="#">Live Events</a>
+      <a href="#">Original Series</a>
+      <a href="#">Corporate</a>
+    </div>
+
+    <!-- Column 3 -->
+    <div class="footer-col">
+      <h3>News</h3>
+      <a href="#">Podcast</a>
+      <a href="#">Topics</a>
+    </div>
+
+    <!-- Column 4 -->
+    <div class="footer-col">
+      <h3>Explore</h3>
+      <a href="#">Athletes</a>
+      <a href="#">Sports</a>
+    </div>
+
+  </div>
+
+  <!-- Bottom Links -->
+  <div class="footer-bottom">
+    <a href="#">International Olympic Committee</a>
+    <a href="#">Museum</a>
+    <a href="#">Shop</a>
+    <a href="#">About Us</a>
+    <a href="#">Contact Centre</a>
+    <a href="#">Sitemap</a>
+    <a href="#">Careers</a>
+  </div>
+</footer>
+
+</body>
+</html>
